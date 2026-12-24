@@ -1,6 +1,6 @@
 """"""
 
-bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "platforms", version = "1.1.0")
 
 ####################################################################################################
 
@@ -41,13 +41,13 @@ pull(
 
 ####################################################################################################
 
-bazel_dep(name = "rules_rust", version = "0.67.0")
+bazel_dep(name = "rules_rust", version = "0.76.2")
 
 # `RUST_EDITION` should be synced with `edition` in `Cargo.toml`.
 RUST_EDITION = "2024"
 
 # This should be synced with `mise.toml`.
-RUST_VERSION = "1.88.0"
+RUST_VERSION = "1.100.1"
 
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
 rust.toolchain(
@@ -145,6 +145,15 @@ crate.from_cargo(
 crate.annotation(
     crate = "utoipa-swagger-ui",
     patches = ["//third_party/utoipa-swagger-ui:utoipa-swagger-ui.patch"],
+)
+crate.render_config(
+    # This leaves out each crate's license and version metadata, so SBOM generators and license
+    # checkers can't read it through Bazel. Builds are not affected.
+    #
+    # Enable it again when adding such a tool, after resolving a name clash: `rust-embed-impl` and
+    # `rust-embed-utils` each ship a file named `license`, the same name as the generated target.
+    # The target then refers to itself instead of the file, and Bazel fails with a dependency cycle.
+    generate_rules_license_metadata = False,
 )
 use_repo(crate, "crates")
 
