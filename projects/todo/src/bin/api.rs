@@ -96,6 +96,13 @@ fn main() -> anyhow::Result<()> {
             .connect_with(options)
             .await?;
 
+        // Enabled only in development. In CBT and production, the DBA applies
+        // migrations. See `docs/database-migrations.md`.
+        if config.run_migrations {
+            sqlx::migrate!().run(&pool).await?;
+            info!("database migrations are up to date");
+        }
+
         let is_ready = Arc::new(AtomicBool::new(true));
         let health_check_router = http_util::health_check::router(is_ready.clone());
 

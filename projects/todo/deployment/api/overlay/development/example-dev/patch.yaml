@@ -4,7 +4,7 @@
 
 - op: replace
   path: /spec/template/spec/containers/0/imagePullPolicy
-  value: IfNotPresent
+  value: Always
 
 - op: replace
   path: /spec/template/spec/containers/0/resources

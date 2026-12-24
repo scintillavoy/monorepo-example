@@ -19,5 +19,6 @@ data:
     mysql_port: 3306
     mysql_username: todo
     mysql_database: todo
+    run_migrations: false
     request_timeout_seconds: 30
     swagger_enabled: false

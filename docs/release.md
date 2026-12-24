@@ -25,6 +25,8 @@ Deployments are handled by the following workflows:
   - Calls the **Build** workflow to build and push container images tagged the same as the Git tag (e.g., `v2025.10.05.0`).
   - Calls the **Deploy** workflow with `phase=production`.
 
+If the release contains new database migrations, merge its deployment PRs only after the DBA has applied them. See [Database migrations](database-migrations.md#cbt-and-production-environments).
+
 ## Cherry-pick process
 
 Cherry-picks should only be used for urgent fixes: either to address a regression from the previous release or a critical bug introduced in the current release. Feature work should **not** be cherry-picked and must wait for the next release.

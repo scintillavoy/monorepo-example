@@ -22,6 +22,7 @@ pub struct ApiConfig {
     pub mysql_port: u16,
     pub mysql_username: String,
     pub mysql_database: String,
+    pub run_migrations: bool,
     #[serde(rename = "request_timeout_seconds")]
     #[serde_as(as = "DurationSeconds<u64>")]
     pub request_timeout: Duration,

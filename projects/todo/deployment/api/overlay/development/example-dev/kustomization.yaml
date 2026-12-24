@@ -16,4 +16,4 @@ patches:
 
 images:
   - name: registry.example.com/monorepo-example/todo
-    newTag: example-dev
+    newTag: latest

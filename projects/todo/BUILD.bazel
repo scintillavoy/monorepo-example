@@ -7,6 +7,7 @@ load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library")
 rust_binary(
     name = "api",
     srcs = ["src/bin/api.rs"],
+    compile_data = glob(["migrations/*.sql"]),
     deps = [
         "//libs/http-util/rust:http-util",
         "//libs/otel/rust:otel",
