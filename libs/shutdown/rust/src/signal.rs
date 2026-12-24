@@ -45,7 +45,7 @@ use tracing::info;
 /// Using with an Axum HTTP server:
 ///
 /// ```no_run
-/// use tokio_util::sync::CancellationToken;
+/// use shutdown::signal::install;
 ///
 /// #[tokio::main]
 /// async fn main() -> std::io::Result<()> {
@@ -66,28 +66,25 @@ use tracing::info;
 /// }
 /// ```
 ///
-/// Using with a Kafka consumer loop:
+/// Using with a message consumer loop, such as a Kafka consumer:
 ///
 /// ```no_run
-/// use tokio_stream::StreamExt;
-/// use rdkafka::consumer::StreamConsumer;
+/// use shutdown::signal::install;
 ///
 /// #[tokio::main]
 /// async fn main() -> std::io::Result<()> {
 ///     let shutdown = install()?;
 ///
-///     let consumer: StreamConsumer = create_consumer(); // Application-specific.
-///     let mut stream = consumer.stream();
+///     // Stands in for the application's message stream.
+///     let (_sender, mut messages) = tokio::sync::mpsc::channel::<String>(16);
 ///
 ///     loop {
 ///         tokio::select! {
 ///             _ = shutdown.cancelled() => {
 ///                 break;
 ///             }
-///             message = stream.next() => {
-///                 if let Some(Ok(msg)) = message {
-///                     // Process message.
-///                 }
+///             Some(message) = messages.recv() => {
+///                 // Process message.
 ///             }
 ///         }
 ///     }
